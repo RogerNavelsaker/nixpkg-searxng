@@ -21,15 +21,7 @@
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
-      searxng = pkgs.searxng.overrideAttrs (old: {
-        version = "0-unstable-2026-10-19";
-        src = pkgs.fetchFromGitHub {
-          owner = "searxng";
-          repo = "searxng";
-          rev = "81371861f67226091d1c4df2e3908a11d3b54eb9";
-          hash = "sha256-d9KztINkg47H1Shr6lzJEN6B/zhUcZT0ec66BipJnnI=";
-        };
-      });
+      searxng = pkgs.searxng;
       # searxng-run starts Flask's development server; the container contract uses Granian.
       granian = pkgs.python3Packages.granian;
       searxngPythonPath = pkgs.python3Packages.makePythonPath [ searxng ];
